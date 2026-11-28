@@ -1,15 +1,23 @@
 # Contributing to GuardEx
 
-Thank you for considering contributing to GuardEx! This document provides guidelines for contributing to the project.
+We welcome contributions! This guide explains how to get started, the workflow we use, and the standards we expect.
+
+---
+
+## Overview
+
+GuardEx is an open‑source content‑safety SDK. Your contributions help improve its reliability, features, and documentation.
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.10 or newer
 - Git
 
-### Development Setup
+### Development setup
 
 ```bash
 # Clone the repository
@@ -18,82 +26,91 @@ cd guardex
 
 # Create a virtual environment
 python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-# .venv\Scripts\activate   # Windows
+source .venv/bin/activate   # macOS/Linux
+# .venv\Scripts\activate    # Windows
 
-# Install SDK in development mode with all optional extras
-pip install -e ".[dev,local]"
-
-# Run SDK tests
-pytest tests/ -v
+# Install in editable mode with development extras
+pip install -e "[dev,local]"
 ```
 
-## How to Contribute
+Run the test suite to ensure everything works:
 
-### Reporting Bugs
-
-1. Check [existing issues](https://github.com/atliq/guardex-ai/issues) to avoid duplicates
-2. Use the bug report template when creating a new issue
-3. Include: Python version, SDK version, steps to reproduce, expected vs actual behavior
-
-### Suggesting Features
-
-1. Open a GitHub issue with the "feature request" label
-2. Describe the use case and expected behavior
-3. If possible, include example API usage
-
-### Submitting Pull Requests
-
-1. **Fork** the repository and create a feature branch from `main`
-2. **Link** your PR to an existing issue (or create one first for features)
-3. **Write tests** for any new functionality
-4. **Run the test suite** before submitting:
-   ```bash
-   pytest tests/ -v
-   ```
-5. **Follow the code style**: we use `black` for formatting and `ruff` for linting
-6. **Update documentation** if your change affects the public API
-7. **Keep PRs focused** - one feature or fix per PR
-
-### Code Style
-
-- **Formatting**: `black` with default settings
-- **Linting**: `ruff` with default settings
-- **Type hints**: Required for all public API functions
-- **Docstrings**: Required for all public classes and methods (Google style)
-- **Tests**: Required for all new features and bug fixes
-
-### Commit Messages
-
-- Use clear, descriptive commit messages
-- Start with a verb: "Add", "Fix", "Update", "Remove"
-- Reference issue numbers: "Fix #123: handler tuple unpacking bug"
-
-## Project Structure
-
+```bash
+pytest -q
 ```
-guardex/
-├── guardex/          # Client SDK (pip installable)
-│   ├── guard.py          # Main Guard class
-│   ├── client.py         # HTTP client
-│   ├── policy.py         # Policy configuration
-│   └── ...
-├── tests/                # SDK test suite
-└── docs/                 # Documentation (guides, notebooks, SDK reference)
-```
+
+---
+
+## Reporting Issues
+
+1. Search existing issues before opening a new one.
+2. Use the appropriate template (bug report or feature request).
+3. Provide a clear title, description, and a minimal reproducible example if applicable.
+4. Include environment details (Python version, OS, GuardEx version).
+
+---
+
+## Pull Request Workflow
+
+1. **Fork** the repository and create a branch off `main` (e.g., `feat/xyz` or `fix/abc`).
+2. **Link** the PR to an existing issue using `Closes #<issue>` in the description.
+3. **Write tests** for new functionality or bug fixes.
+4. **Run the full test suite** (`pytest -q`).
+5. **Format** code with `black` and lint with `ruff`.
+6. **Update documentation** if you expose new public APIs.
+7. **Submit** the PR; reviewers may request changes before merging.
+
+### Commit Message Guidelines
+
+- Use an imperative tone (e.g., `Add support for X`).
+- Keep the subject line ≤ 72 characters.
+- Include a body for non‑trivial changes.
+- Reference related issues (`Fixes #123`).
+
+---
+
+## Code Style & Quality
+
+- **Formatting**: `black` (default settings).
+- **Linting**: `ruff` (default settings).
+- **Type checking**: All public functions/classes must have type hints.
+- **Docstrings**: Google‑style docstrings for public objects.
+- **Tests**: Aim for high coverage; use `pytest` fixtures where appropriate.
+
+---
+
+## Documentation
+
+- Documentation lives in the `docs/` directory and is built with MkDocs.
+- When you add or change public APIs, update the corresponding SDK reference page.
+- Run `mkdocs serve` locally to preview changes.
+
+---
 
 ## Branch Strategy
 
-This project uses **`main`** as the default branch. Open PRs against `main`.
+- `main` is the stable branch.
+- Short‑lived feature branches are merged via PR.
+- Rebase your branch onto the latest `main` before merging.
 
-- Create a topic branch off `main` (e.g. `feat/pii-regex`, `fix/handler-tuple`).
-- Keep PRs small and focused - one feature or fix per PR.
-- Rebase (don't merge) `main` into your branch before requesting review.
+---
 
 ## Security
 
-If you discover a security vulnerability, **do NOT open a public issue**. Please see [SECURITY.md](SECURITY.md) for responsible disclosure instructions.
+If you discover a security issue, **do not** open a public issue. Follow the process described in [SECURITY.md](SECURITY.md).
+
+---
 
 ## License
 
-By contributing to GuardEx, you agree that your contributions will be licensed under the [Apache License 2.0](LICENSE).
+Contributions are licensed under the Apache License 2.0, the same as the project.
+
+---
+
+## Code of Conduct
+
+All participants must adhere to the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+---
+
+*Happy hacking!*
